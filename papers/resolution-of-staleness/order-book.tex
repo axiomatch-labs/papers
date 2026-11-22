@@ -10,7 +10,7 @@ Let $[N]=\{1,\dots,N\}$ be the set of ticks. Long and short orders lie on ticks.
 \end{definition}
 It follows that $b<a$.
 
-In \textcite{jiang}, a \textbf{word} is what a sweep writes during an execution. A future limit placement at tick $t$ reads some words to determine if $t$ is stale. The following is the operational definition of \textcite[Definition~1]{jiang}.
+In \textcite{axiomatch2026planetree}, a \textbf{word} is what a sweep writes during an execution. A future limit placement at tick $t$ reads some words to determine if $t$ is stale. The following is the operational definition of \textcite[Definition~1]{axiomatch2026planetree}.
 \begin{definition}[Operational staleness] \label{def:operational}
     A tick $t$ is stale if a sweep has crossed $t$ but its storage remains bit-identical to before the sweep.
 \end{definition}
@@ -25,9 +25,9 @@ Dually, we define the placement set.
         \mathcal{P}_\sigma(t)\coloneqq\{w\mid t\in S_\sigma(w)\}.
     \end{equation*}
 \end{definition}
-By laminarity \parencite[Theorem~1]{jiang}, the scopes of the elements of $\mathcal{P}_\sigma(t)$ all contain $t$, and no two scopes cross each other. Hence, the elements of $\mathcal{P}_\sigma(t)$ are linearly ordered by scope inclusion and the $\max$ operator is well-defined on it.
+By laminarity \parencite[Theorem~1]{axiomatch2026planetree}, the scopes of the elements of $\mathcal{P}_\sigma(t)$ all contain $t$, and no two scopes cross each other. Hence, the elements of $\mathcal{P}_\sigma(t)$ are linearly ordered by scope inclusion and the $\max$ operator is well-defined on it.
 
-Since every scope is an interval \parencite[Proposition~1]{jiang}, for each word $w$, we define
+Since every scope is an interval \parencite[Proposition~1]{axiomatch2026planetree}, for each word $w$, we define
 \begin{equation*}
     t_w\coloneqq\max S_A(w)=\min S_B(w),
 \end{equation*}

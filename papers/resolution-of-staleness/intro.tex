@@ -1,12 +1,12 @@
 \section{Introduction} \label{sec:intro}
-\textcite{jiang} proved that any efficient order book must maintain a forest of trees. Their assumptions are extremely mild:
+\textcite{axiomatch2026planetree} proved that any efficient order book must maintain a forest of trees. Their assumptions are extremely mild:
 \begin{enumerate}
     \item The order book supports limit order placement and market order sweep.
     \item Market order sweep is $o(N)$, and the cost of sweep writes is minimized.
 \end{enumerate}
-The central property is staleness: If the sweep is $o(N)$, it cannot write every tick it crosses. The orders on the unwritten ticks are logically taken, but physically untouched. Such a tick is called stale. This is the operational definition of staleness in \textcite{jiang}.
+The central property is staleness: If the sweep is $o(N)$, it cannot write every tick it crosses. The orders on the unwritten ticks are logically taken, but physically untouched. Such a tick is called stale. This is the operational definition of staleness in \textcite{axiomatch2026planetree}.
 
-However, \textcite{jiang} only proved a necessary condition. As such, they did not establish existence. Most importantly, their operational definition of staleness is hard to check in practice. We propose a semantically static definition of staleness and prove its equivalence to the operational one. We also propose an algorithm for resolving the staleness using only $N+1$ storage and prove that using only $N$ storage is impossible.
+However, \textcite{axiomatch2026planetree} only proved a necessary condition. As such, they did not establish existence. Most importantly, their operational definition of staleness is hard to check in practice. We propose a semantically static definition of staleness and prove its equivalence to the operational one. We also propose an algorithm for resolving the staleness using only $N+1$ storage and prove that using only $N$ storage is impossible.
 \paragraph{Related work}
 The resolution of staleness is a long-standing topic in computer science (\Cref{tab:ancestors}). The technique is as follows.
 \begin{itemize}

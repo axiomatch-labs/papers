@@ -34,7 +34,7 @@ latexmk -pdf -jobname=resolution-of-staleness main.tex
   title  = {Sublinear market order sweep in order book implies a plane tree structure},
   year   = {2026},
   month  = aug,
-  url    = {https://github.com/ruichao-0/Axiomatch-Labs}
+  url    = {https://github.com/axiomatch-labs/Axiomatch-Labs}
 }
 
 @misc{axiomatch2026staleness,
@@ -42,7 +42,7 @@ latexmk -pdf -jobname=resolution-of-staleness main.tex
   title  = {Resolution of staleness in order book with sublinear market order sweep},
   year   = {2026},
   month  = sep,
-  url    = {https://github.com/ruichao-0/Axiomatch-Labs}
+  url    = {https://github.com/axiomatch-labs/Axiomatch-Labs}
 }
 ```
 
