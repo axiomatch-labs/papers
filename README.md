@@ -6,8 +6,9 @@ Research papers by Axiomatch Labs on order book data structures.
 
 | Paper | Date | PDF | Source |
 |---|---|---|---|
-| Sublinear market order sweep in order book implies a plane tree structure | 31 Aug 2026 | [PDF](papers/orderbook-plane-tree/orderbook-plane-tree.pdf) | [LaTeX](papers/orderbook-plane-tree/) |
-| Resolution of staleness in order book with sublinear market order sweep | 4 Sep 2026 | [PDF](papers/resolution-of-staleness/resolution-of-staleness.pdf) | [LaTeX](papers/resolution-of-staleness/) |
+| Sublinear market order sweep in order book implies a plane tree structure | 31 Aug 2026 | [PDF](orderbook-plane-tree/orderbook-plane-tree.pdf) | [LaTeX](orderbook-plane-tree/) |
+| Resolution of staleness in order book with sublinear market order sweep | 4 Sep 2026 | [PDF](resolution-of-staleness/resolution-of-staleness.pdf) | [LaTeX](resolution-of-staleness/) |
+| Order book design under parallel execution with static state access | 2 Dec 2026 | [PDF](parallel-execution-order-book/parallel-execution-order-book.pdf) | [LaTeX](parallel-execution-order-book/) |
 
 ### Sublinear market order sweep in order book implies a plane tree structure
 
@@ -17,12 +18,16 @@ An order book supports limit order placement and market order sweep. We show tha
 
 Builds on the paper above. We propose a resolution of staleness algorithm for order books supporting sublinear market order sweep and prove its correctness. The algorithm needs $N+1$ storage, where $N$ is the number of price ticks, and we prove this is optimal by showing that $N$ storage cannot resolve staleness.
 
+### Order book design under parallel execution with static state access
+
+Under parallel execution with static state access, a transaction declares the state it may access before it executes. We show that on such a chain, a market order on a large enough order book must cross ticks it never touches. The order book therefore carries staleness in the sense of the paper above, which is resolved by its local and global clocks.
+
 ## Building from source
 
 Each paper is a standard LaTeX project using `biblatex` with `biber`. With TeX Live installed:
 
 ```bash
-cd papers/resolution-of-staleness
+cd resolution-of-staleness
 latexmk -pdf -jobname=resolution-of-staleness main.tex
 ```
 

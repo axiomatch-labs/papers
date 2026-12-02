@@ -1,0 +1,11 @@
+\section{Introduction and model} \label{sec:intro}
+A blockchain with parallel execution runs non-conflicting transactions at the same time. Two designs exist.
+\begin{itemize}
+    \item Optimistic execution. Transactions run without declaring their state, and conflicts are detected and re-executed afterwards.
+    \item Static state access. Every transaction declares before execution the state it may access, and the runtime runs transactions with disjoint declarations in parallel.
+\end{itemize}
+This article concerns the latter.
+
+\textcite{axiomatch2026planetree} showed that an $o(N)$ market order sweep cannot touch every tick it crosses. The untouched ticks are said to be stale. \textcite{axiomatch2026staleness} resolved this staleness using local and global clocks. We show that static state access forces staleness on its own, whether or not the sweep is sublinear.
+
+The organization of this paper is as follows. We fix the notation and state our axioms in \Cref{sec:model}. We prove our main result in \Cref{sec:main}. We compare the design implied by this paper with existing onchain order books on Solana, which uses static state access for parallel execution, in \Cref{sec:discussion}.

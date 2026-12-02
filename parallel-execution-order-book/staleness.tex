@@ -1,0 +1,13 @@
+\section{Main result} \label{sec:main}
+In this section, we show that bounded static access forces a market order to cross live ticks it never touches.
+\begin{definition}[Staleness, {\textcite[Definition~2]{axiomatch2026staleness}}] \label{def:operational}
+    A tick $t$ is stale if a sweep has crossed $t$ but its storage remains bit-identical to before the sweep.
+\end{definition}
+\begin{theorem} \label{thm:stale}
+    Under \Cref{axiom:static,axiom:bounded}, for $N$ large enough, for every market order $\tau$ there is a state of the book in which $\tau$ crosses a live tick and leaves it stale.
+\end{theorem}
+\begin{proof}
+    Take $N>M$. Storages of distinct ticks are disjoint and $\lvert D(\tau)\rvert\leq M<N$. Hence some tick $t$ has its storage disjoint from $D(\tau)$. By \Cref{axiom:static}, $D(\tau)$ is the same in every state of the book. Consider a state in which $t$ is the only live tick on the side swept by $\tau$ and holds enough to fill $X$. By \Cref{def:market}, $\tau$ crosses $t$. Since $\tau$ accesses only words of $D(\tau)$, the storage of $t$ remains bit-identical.
+\end{proof}
+
+The orders of a stale tick are not paid during the sweep, since their owners lie in the storage of the tick, which the market order does not access. They are paid later, from the book. The algorithms of \textcite{axiomatch2026staleness} do not assume a sublinear sweep, and resolve these stale ticks as they are.

@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{booktabs, tabularx}
+\usepackage[style=authoryear,sorting=nydt]{biblatex}
+\DeclareSortingTemplate{nydt}{
+    \sort{\field{presort}}
+    \sort[final]{\field{sortkey}}
+    \sort{\field{sortname}\field{author}\field{editor}\field{translator}\field{sorttitle}\field{title}}
+    \sort{\field{sortyear}\field{year}}
+    \sort{\field[padside=left,padwidth=2,padchar=0]{month}\literal{00}}
+    \sort{\field[padside=left,padwidth=2,padchar=0]{day}\literal{00}}
+    \sort{\field{sorttitle}\field{title}}
+}
+\addbibresource{reference.bib}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+
+\usepackage[pdfusetitle]{hyperref}
+\usepackage{xurl}
+\usepackage{cleveref}
+
+\newtheorem{axiom}{Axiom}
+\Crefname{axiom}{Axiom}{Axioms}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+
+\title{Order book design under parallel execution with static state access}
+\author{Axiomatch Labs}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    Under parallel execution with static state access, a transaction declares the state it may access before it executes. We show that on such a chain, a market order on a large enough order book must cross ticks it never touches. The order book therefore carries staleness in the sense of \textcite{axiomatch2026staleness}, which is resolved by their local and global clocks.
+\end{abstract}
+
+\input{intro}
+\input{model}
+\input{staleness}
+\input{discussion}
+
+\printbibliography
+
+\end{document}
