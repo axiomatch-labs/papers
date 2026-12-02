@@ -1,0 +1,24 @@
+\section{Model and axioms} \label{sec:model}
+We adopt the cell-probe model of \textcite{yao}, where every operation is free except memory access, and the order book of \textcite{axiomatch2026planetree}: ticks $1,\dots,N$, where tick $i$ has price $p_i$, supporting limit order placement and market order sweep. Memory consists of words. For a word $w$, its scope $S(w)$ is the set of ticks at which a placement accesses $w$ \parencite[Definition~2]{axiomatch2026planetree}.
+\begin{definition}[Market order] \label{def:market}
+    A market order is a transaction that, given an amount $X$, halts at
+    \begin{equation*}
+        \min\left\{t\in[N]\mid\sum_{i=1}^tp_i\cdot \text{\#limit orders at }i\geq X\right\}.
+    \end{equation*}
+\end{definition}
+A market order crosses the ticks of $[1,t]$. A tick is live if it holds a limit order.
+
+We call the words $w$ with $S(w)=\{t\}$ the storage of tick $t$. Storages of distinct ticks are disjoint. We assume the record of a limit order lies in the storage of its tick. In particular, the storage of a live tick is not empty.
+
+A transaction $\tau$ declares a set $D(\tau)$ of words and a subset $W(\tau)\subseteq D(\tau)$. It accesses only words of $D(\tau)$ and writes only words of $W(\tau)$.
+\begin{definition}[Conflict] \label{def:conflict}
+    Two transactions $\tau$, $\tau'$ conflict if $W(\tau)\cap D(\tau')\neq\emptyset$ or $W(\tau')\cap D(\tau)\neq\emptyset$.
+\end{definition}
+Conflicting transactions execute one after another. We assume the following two axioms.
+\begin{axiom}[Static state access] \label{axiom:static}
+    $D(\tau)$ and $W(\tau)$ are functions of $\tau$ only, i.e. they do not depend on the state at execution.
+\end{axiom}
+\begin{axiom}[Bounded declaration] \label{axiom:bounded}
+    $\lvert D(\tau)\rvert\leq M$ for a constant $M$ independent of $N$.
+\end{axiom}
+\Cref{axiom:bounded} holds on every chain with static state access, since a transaction has a maximum size. On Solana, a transaction locks at most $64$ accounts and loads at most $64$ MiB of account data.

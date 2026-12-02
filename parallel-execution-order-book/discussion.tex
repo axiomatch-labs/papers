@@ -1,0 +1,28 @@
+\section{Discussion} \label{sec:discussion}
+In this section, we discuss existing order books on Solana.
+
+\begin{table}[htbp!]
+    \centering
+    \footnotesize
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+        \toprule
+        Order book & Market order of any depth & Crankless & Parallel execution among distinct books \\
+        \midrule
+        OpenBook v2 \parencite{openbook} & NO & NO & YES \\
+        Manifest \parencite{manifest} & NO & YES & YES (except global orders) \\
+        Phoenix perpetuals \parencite{phoenixrise} & NO & YES (except spline orders) & NO \\
+        This article & YES & YES & YES \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Order books on Solana.}
+    \label{tab:existing}
+\end{table}
+
+\paragraph{Market order of any depth}
+OpenBook v2, Manifest and Phoenix perpetuals visit every order they fill, which is $O(N)$ in the number of ticks crossed. \textcite{axiomatch2026planetree} achieves an $O(\log N)$ market order. This is especially important for \textit{liquidation}, where a market order is used to close positions.
+
+\paragraph{Crank}
+OpenBook v2 writes one record per fill, which a separate transaction, the crank, delivers to the makers later. Phoenix perpetuals has a crank that uncrosses its book.
+
+\paragraph{Parallel execution among distinct books}
+A market order that pays makers during the sweep must declare the balance of every trader it could fill. OpenBook v2 and Manifest keep these balances per book, so market orders on distinct books do not conflict. Manifest's global orders share a balance across books, and its documentation lists the resulting contention as an open question. Every order of Phoenix perpetuals declares the same written accounts, so that any two of its orders conflict. During a market crash where both BTC and SOL collapse, the BTC liquidation therefore has to wait for the SOL liquidation, during which BTC could collapse harder.
